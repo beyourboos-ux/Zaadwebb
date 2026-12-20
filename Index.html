@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaad USSD Dialer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.phone {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: #000;
+    padding: 25px 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 5px;
+    font-size: 14px;
+}
+
+.logo {
+    text-align: center;
+    color: #e9ad6a;
+    margin-top: 25px;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.display {
+    margin-top: auto;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+#number {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 30px;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+#number::placeholder {
+    color: #777;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 350px;
+    width: 100%;
+    margin: auto;
+}
+
+.key {
+    background: transparent;
+    border: none;
+    color: white;
+    height: 78px;
+    font-size: 29px;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.key small {
+    display: block;
+    color: #888;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.key:active {
+    background: #333;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 90px;
+    margin: 20px 0 25px;
+}
+
+.call {
+    width: 75px;
+    height: 75px;
+    background: #e8ad6a;
+    color: white;
+    font-size: 30px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.delete {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.clear {
+    color: #aaa;
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.message {
+    text-align: center;
+    color: #e8ad6a;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+@media(max-width:360px) {
+    .keypad { gap: 8px; }
+    .key { height: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <div class="status">
+        <span>ZAAD SERVICE</span>
+        <span>4G ▰</span>
+    </div>
+
+    <div class="logo">ZAAD</div>
+    <div class="subtitle">MOBILE MONEY SERVICE</div>
+
+    <div class="display">
+        <input id="number" placeholder="Enter USSD Code"
+        type="text" readonly>
+        <button class="clear" onclick="clearNumber()">
+            CLEAR
+        </button>
+    </div>
+
+    <div class="keypad">
+
+        <button class="key" onclick="add('1')">1</button>
+        <button class="key" onclick="add('2')">2<small>ABC</small></button>
+        <button class="key" onclick="add('3')">3<small>DEF</small></button>
+
+        <button class="key" onclick="add('4')">4<small>GHI</small></button>
+        <button class="key" onclick="add('5')">5<small>JKL</small></button>
+        <button class="key" onclick="add('6')">6<small>MNO</small></button>
+
+        <button class="key" onclick="add('7')">7<small>PQRS</small></button>
+        <button class="key" onclick="add('8')">8<small>TUV</small></button>
+        <button class="key" onclick="add('9')">9<small>WXYZ</small></button>
+
+        <button class="key" onclick="add('*')">*</button>
+        <button class="key" onclick="add('0')">0<small>+</small></button>
+        <button class="key" onclick="add('#')">#</button>
+
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <div class="actions">
+        <button class="call" onclick="callUSSD()">☎</button>
+        <button class="delete" onclick="deleteNumber()">⌫</button>
+    </div>
+
+</div>
+
+<script>
+
+function add(value) {
+    document.getElementById("number").value += value;
+    document.getElementById("message").innerText = "";
+}
+
+function clearNumber() {
+    document.getElementById("number").value = "";
+}
+
+function deleteNumber() {
+    let input = document.getElementById("number");
+    input.value = input.value.slice(0, -1);
+}
+
+function callUSSD() {
+    let code = document.getElementById("number").value;
+
+    if (!code) {
+        document.getElementById("message").innerText =
+        "Please enter a USSD code!";
+        return;
+    }
+
+    if (!/^[0-9*#]+$/.test(code)) {
+        document.getElementById("message").innerText =
+        "Invalid USSD code!";
+        return;
+    }
+
+    window.location.href = "tel:" + encodeURIComponent(code);
+}
+
+</script>
+
+</body>
+</html>
